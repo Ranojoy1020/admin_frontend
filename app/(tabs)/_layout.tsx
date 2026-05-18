@@ -2,36 +2,62 @@ import { Tabs } from 'expo-router';
 import React from 'react';
 
 import { TabBarIcon } from '@/components/navigation/TabBarIcon';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import HomePage from './Home';
+import VerifyNgo from './VerifyNgo';
+import ManageNgo from './ManageNgo';
+import ManageUser from './ManageUser';
+import AdminQuery from './Query';
+
+const Tab = createBottomTabNavigator()
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
 
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'home' : 'home-outline'} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon name={focused ? 'code-slash' : 'code-slash-outline'} color={color} />
-          ),
-        }}
-      />
-    </Tabs>
+    <Tab.Navigator screenOptions={{ headerShown: false, tabBarActiveBackgroundColor: "#3333", tabBarItemStyle:{borderColor:"#ffffff"}}}>
+
+      <Tab.Screen name='Home' component={HomePage} options={{
+        headerShown : false,
+        tabBarShowLabel: false,
+        tabBarIcon: () => {
+          return <TabBarIcon name='home' />
+        }
+        
+      }}/>
+      
+      <Tab.Screen name='VerifyNgo' component={VerifyNgo} options={{
+        headerShown : false,
+        tabBarShowLabel: false,
+        tabBarIcon: () => {
+          return <TabBarIcon name='checkmark-circle' />
+        }
+      }}/>
+
+      <Tab.Screen name='ManageNgo' component={ManageNgo} options={{
+        headerShown : false,
+        tabBarShowLabel: false,
+        tabBarIcon: () => {
+          return <TabBarIcon name='business' />
+        }
+      }}/>
+
+      <Tab.Screen name='ManageUser' component={ManageUser} options={{
+        headerShown : false,
+        tabBarShowLabel: false,
+        tabBarIcon: () => {
+          return <TabBarIcon name='person-add' />
+        }
+      }}/>
+
+      <Tab.Screen name='AdminQuery' component={AdminQuery} options={{
+        headerShown : false,
+        tabBarShowLabel: false,
+        tabBarIcon: () => {
+          return <TabBarIcon name='help' />
+        }
+      }}/>
+
+    </Tab.Navigator>
   );
 }
